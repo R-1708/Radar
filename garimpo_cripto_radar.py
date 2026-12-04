@@ -21,6 +21,24 @@ HEADERS = {
 BASE_DIR = Path(__file__).parent
 HIST_PATH = BASE_DIR / "vistos_radar.json"
 
+CSV_PATH = BASE_DIR / "oportunidades_cripto.csv"
+
+
+def guardar_csv(registos: list[dict], caminho_csv: Path = CSV_PATH) -> None:
+    campos = ["data", "estado", "fonte", "titulo", "valor", "link"]
+    with caminho_csv.open("w", newline="", encoding="utf-8-sig") as ficheiro:
+        escritor = csv.DictWriter(ficheiro, fieldnames=campos, delimiter=";")
+        escritor.writeheader()
+        for item in registos:
+            escritor.writerow({
+                "data": item.get("data", ""),
+                "estado": item.get("estado", ""),
+                "fonte": item.get("fonte", ""),
+                "titulo": item.get("titulo", ""),
+                "valor": item.get("valor", ""),
+                "link": item.get("link", ""),
+            })
+
 
 class LinkExtractor(HTMLParser):
     """Extrai links e textos visíveis de páginas HTML."""
@@ -227,8 +245,34 @@ def main() -> None:
     out_path = BASE_DIR / "oportunidades_cripto.txt"
     out_path.write_text(report + "\n", encoding="utf-8")
     salvar_vistos(todos_links_atuais)
+
+    data_hoje = datetime.now().strftime("%Y-%m-%d %H:%M")
+    registos_csv: list[dict] = []
+
+    fontes_coletadas = [
+        ("Superteam Earn", superteam_itens),
+        ("Immunefi", immunefi_itens),
+    ]
+
+    for fonte_nome, itens_fonte in fontes_coletadas:
+        for titulo_bruto, link in itens_fonte:
+            titulo_limpo = titulo_bruto.strip()
+            valor_extraido = ""
+
+            match_valor = re.search(r"\(([^()]+)\)\s*$", titulo_limpo)
+            if match_valor:
+                valor_extraido = match_valor.group(1).strip()
+                titulo_limpo = titulo_limpo[: match_valor.start()].strip()
+
+            registos_csv.append({
+                "data": data_hoje,
+                "estado": "NOVO" if link not in vistos_anteriores else "VISTO",
+                "fonte": fonte_nome,
+                "titulo": titulo_limpo,
+                "valor": valor_extraido,
+                "link": link,
+            })
+
+    guardar_csv(registos_csv, CSV_PATH)
+    print(f"CSV salvo em: {CSV_PATH.resolve()}")
     print(f"\nRelatório salvo em: {out_path.resolve()}")
-
-
-if __name__ == "__main__":
-    main()

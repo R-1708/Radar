@@ -1,15 +1,20 @@
-def guardar_csv(registos: list[dict], caminho_csv: Path) -> None:
-    campos = ["data", "estado", "fonte", "titulo", "valor", "link"]
-    with caminho_csv.open("w", newline="", encoding="utf-8-sig") as ficheiro:
-        escritor = csv.DictWriter(ficheiro, fieldnames=campos, delimiter=";")
-        escritor.writeheader()
-        for item in registos:
-            escritor.writerow({
-                "data": item.get("data", ""),
-                "estado": item.get("estado", ""),
-                "fonte": item.get("fonte", ""),
-                "titulo": item.get("titulo", ""),
-                "valor": item.get("valor", ""),
-                "link": item.get("link", ""),
-            })
-            
+﻿data;estado;fonte;titulo;valor;link
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/cosmos/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/dexeprotocol/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/ens/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/ethena/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/hedera/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/immunefi/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/lombard-finance/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/spark-lightspark/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/ssvnetwork/information/
+2026-12-04 18:44;VISTO;Radar Cripto;;;https://immunefi.com/bug-bounty/thegraph/information/
