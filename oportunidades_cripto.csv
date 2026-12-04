@@ -1,0 +1,15 @@
+def guardar_csv(registos: list[dict], caminho_csv: Path) -> None:
+    campos = ["data", "estado", "fonte", "titulo", "valor", "link"]
+    with caminho_csv.open("w", newline="", encoding="utf-8-sig") as ficheiro:
+        escritor = csv.DictWriter(ficheiro, fieldnames=campos, delimiter=";")
+        escritor.writeheader()
+        for item in registos:
+            escritor.writerow({
+                "data": item.get("data", ""),
+                "estado": item.get("estado", ""),
+                "fonte": item.get("fonte", ""),
+                "titulo": item.get("titulo", ""),
+                "valor": item.get("valor", ""),
+                "link": item.get("link", ""),
+            })
+            
