@@ -1,0 +1,28 @@
+name: Radar de Garimpo Cripto Diário
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  executar-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Executar Radar de Garimpo Cripto
+        run: python garimpo_cripto_radar.py
+      - name: Salvar relatório e histórico atualizados
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add oportunidades_cripto.txt vistos_radar.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Atualização automática do Radar Cripto" && git push)
